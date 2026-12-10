@@ -1,4 +1,6 @@
 def search_information(theme: str) -> list[str]:
+    if theme == "":
+        raise ValueError("Theme must not be empty")
     first_result = f"Introduction to the Theme {theme}"
     second_result = f"Looking deeper into {theme}"
     third_result = f"Getting started with {theme}"

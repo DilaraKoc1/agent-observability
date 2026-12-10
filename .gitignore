@@ -2,3 +2,4 @@
 .idea/
 __pycache__/
 .env
+/agent_runs.jsonl
