@@ -1,13 +1,15 @@
 from agents.research_agent import run_agent
+from datetime import datetime, timezone
 import time
 import json
 
 
+started_at = datetime.now(timezone.utc).isoformat()
 start_time = time.perf_counter()
 answer = None
 error_message = None
 try:
-    answer = run_agent("RAG")
+    answer = run_agent("")
     status = "success"
 except ValueError as e:
     status = "error"
@@ -16,7 +18,8 @@ end_time = time.perf_counter()
 
 
 duration_ms = (end_time - start_time) * 1000
-run_data = {"agent_name": "research_agent", "status": status, "error_message": error_message, "duration_ms": duration_ms}
+run_data = {"agent_name": "research_agent", "status": status, "error_message": error_message,
+            "started_at": started_at, "duration_ms": duration_ms}
 run_json = json.dumps(run_data)
 with open("agent_runs.jsonl", "a", encoding="utf-8") as file:
     file.write(run_json + "\n")
