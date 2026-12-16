@@ -9,9 +9,10 @@ trace_id = str(uuid4())
 started_at = datetime.now(timezone.utc).isoformat()
 start_time = time.perf_counter()
 answer = None
+span_data = {}
 error_message = None
 try:
-    answer = run_agent("")
+    answer = run_agent("RAG", span_data)
     status = "success"
 except ValueError as e:
     status = "error"
@@ -20,6 +21,7 @@ end_time = time.perf_counter()
 
 
 duration_ms = (end_time - start_time) * 1000
+
 run_data = {
     "agent_name": "research_agent",
     "status": status,
@@ -27,6 +29,7 @@ run_data = {
     "started_at": started_at,
     "duration_ms": duration_ms,
     "trace_id": trace_id,
+    "span_data": span_data,
 }
 run_json = json.dumps(run_data)
 with open("agent_runs.jsonl", "a", encoding="utf-8") as file:
@@ -35,4 +38,5 @@ with open("agent_runs.jsonl", "a", encoding="utf-8") as file:
 if answer is not None:
     print(answer)
 
+print(run_data["span_data"])
 print(run_json)
