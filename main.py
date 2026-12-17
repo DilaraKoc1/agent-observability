@@ -24,12 +24,13 @@ end_time = time.perf_counter()
 duration_ms = (end_time - start_time) * 1000
 
 root_span = {
-    "span_id": root_span_id,
-    "parent_span_id": None,
     "span_name": "research_agent",
-    "started_at": started_at,
-    "duration_ms": duration_ms,
     "status": status,
+    "error_message": error_message,
+    "duration_ms": duration_ms,
+    "started_at": started_at,
+    "span_id": root_span_id,
+    "parent_span_id": None
 }
 spans.insert(0, root_span)
 
@@ -37,8 +38,8 @@ run_data = {
     "agent_name": "research_agent",
     "status": status,
     "error_message": error_message,
-    "started_at": started_at,
     "duration_ms": duration_ms,
+    "started_at": started_at,
     "trace_id": trace_id,
     "spans": spans,
 }

@@ -22,22 +22,26 @@ def generate_response(results: str) -> str:
 def execute_span(func, value, spans: list[dict], parent_span_id: str | None = None):
     span_id = str(uuid4())
     status = "error"
+    error_message = None
     started_at = datetime.now(timezone.utc).isoformat()
     start_time = time.perf_counter()
     try:
         result = func(value)
         status = "success"
+    except ValueError as e:
+        error_message = str(e)
+        raise
     finally:
         end_time = time.perf_counter()
         duration_ms = (end_time - start_time) * 1000
-        print(f"{func.__name__}: {duration_ms}ms")
         spans_log = {
+            "span_name": func.__name__,
+            "status": status,
+            "error_message": error_message,
+            "duration_ms": duration_ms,
+            "started_at": started_at,
             "span_id": span_id,
             "parent_span_id": parent_span_id,
-            "started_at": started_at,
-            "span_name": func.__name__,
-            "duration_ms": duration_ms,
-            "status": status
         }
 
         spans.append(spans_log)
