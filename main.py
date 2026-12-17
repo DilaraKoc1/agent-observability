@@ -38,5 +38,4 @@ with open("agent_runs.jsonl", "a", encoding="utf-8") as file:
 if answer is not None:
     print(answer)
 
-print(run_data["spans"])
-print(run_json)
+print(json.dumps(run_data, indent=4))

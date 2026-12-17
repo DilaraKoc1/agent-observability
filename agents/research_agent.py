@@ -1,5 +1,5 @@
 import time
-
+from uuid import uuid4
 
 def search_information(theme: str) -> list[str]:
     if theme == "":
@@ -19,8 +19,9 @@ def generate_response(results: str) -> str:
 
 
 def execute_span(func, value, spans: list[dict]):
-    start_time = time.perf_counter()
+    span_id = str(uuid4())
     status = "error"
+    start_time = time.perf_counter()
     try:
         result = func(value)
         status = "success"
@@ -29,6 +30,7 @@ def execute_span(func, value, spans: list[dict]):
         duration_ms = (end_time - start_time) * 1000
         print(f"{func.__name__}: {duration_ms}ms")
         spans_log = {
+            "span_id": span_id,
             "span_name": func.__name__,
             "duration_ms": duration_ms,
             "status": status
