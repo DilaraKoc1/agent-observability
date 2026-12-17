@@ -1,4 +1,5 @@
 import time
+from datetime import datetime, timezone
 from uuid import uuid4
 
 def search_information(theme: str) -> list[str]:
@@ -21,6 +22,7 @@ def generate_response(results: str) -> str:
 def execute_span(func, value, spans: list[dict]):
     span_id = str(uuid4())
     status = "error"
+    started_at = datetime.now(timezone.utc).isoformat()
     start_time = time.perf_counter()
     try:
         result = func(value)
@@ -31,6 +33,7 @@ def execute_span(func, value, spans: list[dict]):
         print(f"{func.__name__}: {duration_ms}ms")
         spans_log = {
             "span_id": span_id,
+            "started_at": started_at,
             "span_name": func.__name__,
             "duration_ms": duration_ms,
             "status": status
