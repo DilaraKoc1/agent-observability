@@ -6,13 +6,14 @@ from uuid import uuid4
 from agents.research_agent import run_agent
 
 trace_id = str(uuid4())
+root_span_id = str(uuid4())
 started_at = datetime.now(timezone.utc).isoformat()
 start_time = time.perf_counter()
 answer = None
 spans = []
 error_message = None
 try:
-    answer = run_agent("RAG", spans)
+    answer = run_agent("RAG", spans, root_span_id)
     status = "success"
 except ValueError as e:
     status = "error"
@@ -21,6 +22,16 @@ end_time = time.perf_counter()
 
 
 duration_ms = (end_time - start_time) * 1000
+
+root_span = {
+    "span_id": root_span_id,
+    "parent_span_id": None,
+    "span_name": "research_agent",
+    "started_at": started_at,
+    "duration_ms": duration_ms,
+    "status": status,
+}
+spans.insert(0, root_span)
 
 run_data = {
     "agent_name": "research_agent",

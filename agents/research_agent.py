@@ -19,7 +19,7 @@ def generate_response(results: str) -> str:
     return "Research summary" + "\n\n" + results
 
 
-def execute_span(func, value, spans: list[dict]):
+def execute_span(func, value, spans: list[dict], parent_span_id: str | None = None):
     span_id = str(uuid4())
     status = "error"
     started_at = datetime.now(timezone.utc).isoformat()
@@ -33,6 +33,7 @@ def execute_span(func, value, spans: list[dict]):
         print(f"{func.__name__}: {duration_ms}ms")
         spans_log = {
             "span_id": span_id,
+            "parent_span_id": parent_span_id,
             "started_at": started_at,
             "span_name": func.__name__,
             "duration_ms": duration_ms,
@@ -43,8 +44,8 @@ def execute_span(func, value, spans: list[dict]):
     return result
 
 
-def run_agent(theme: str, spans: list[dict]) -> str:
-    searched_information = execute_span(search_information, theme, spans)
-    processed_text = execute_span(process_information, searched_information, spans)
-    generated_response = execute_span(generate_response, processed_text, spans)
+def run_agent(theme: str, spans: list[dict], root_span_id: str) -> str:
+    searched_information = execute_span(search_information, theme, spans, root_span_id)
+    processed_text = execute_span(process_information, searched_information, spans, root_span_id)
+    generated_response = execute_span(generate_response, processed_text, spans, root_span_id)
     return generated_response
