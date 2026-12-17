@@ -18,19 +18,28 @@ def generate_response(results: str) -> str:
     return "Research summary" + "\n\n" + results
 
 
-def run_agent(theme: str, span_data: dict) -> str:
+def execute_span(func, value, spans: list[dict]):
     start_time = time.perf_counter()
     status = "error"
     try:
-        result = search_information(theme)
+        result = func(value)
         status = "success"
     finally:
         end_time = time.perf_counter()
-        search_duration_ms = (end_time - start_time) * 1000
-        print(f"Search time: {search_duration_ms}ms")
-        span_data["span_name"] = "search_information"
-        span_data["duration_ms"] = search_duration_ms
-        span_data["status"] = status
-    processed_text = process_information(result)
-    answer = generate_response(processed_text)
-    return answer
+        duration_ms = (end_time - start_time) * 1000
+        print(f"{func.__name__}: {duration_ms}ms")
+        spans_log = {
+            "span_name": func.__name__,
+            "duration_ms": duration_ms,
+            "status": status
+        }
+
+        spans.append(spans_log)
+    return result
+
+
+def run_agent(theme: str, spans: list[dict]) -> str:
+    searched_information = execute_span(search_information, theme, spans)
+    processed_text = execute_span(process_information, searched_information, spans)
+    generated_response = execute_span(generate_response, processed_text, spans)
+    return generated_response
