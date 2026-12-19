@@ -11,6 +11,6 @@ try:
             elif json_data["status"] == "error":
                 error_count += 1
 except FileNotFoundError:
-    print("No runs logged yet. Run main.py first.")
+    print("No runs logged yet. Run run_demo.py first.")
 else:
     print(f"Successful runs: {success_count}\nFailed runs: {error_count}")

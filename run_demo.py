@@ -1,9 +1,10 @@
-import json
 import time
 from datetime import datetime, timezone
 from uuid import uuid4
 
 from agents.research_agent import run_agent
+from observability.storage import save_run
+from observability.reporting import print_run_report
 
 trace_id = str(uuid4())
 root_span_id = str(uuid4())
@@ -43,11 +44,6 @@ run_data = {
     "trace_id": trace_id,
     "spans": spans,
 }
-run_json = json.dumps(run_data)
-with open("agent_runs.jsonl", "a", encoding="utf-8") as file:
-    file.write(run_json + "\n")
 
-if answer is not None:
-    print(answer)
-
-print(json.dumps(run_data, indent=4))
+save_run(run_data)
+print_run_report(answer, run_data)
