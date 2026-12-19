@@ -69,4 +69,4 @@ def print_run_report(answer: str | None, run_data: dict) -> None:
     print(f"Total duration: {total_ms:.4f} ms")
     print(f"Total spans: {len(spans)}")
     print(f"Leaf spans: {len(leaf_spans)}")
-    print(f"Slowest operation: {slowest_name} ({slowest_ms:.4f} ms)")
+    print(f"Slowest leaf span: {slowest_name} ({slowest_ms:.4f} ms)")
